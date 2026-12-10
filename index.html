@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Placeholder landing</title>
+<!-- PLACEHOLDER (issue #26): infrastructure test page. Real copy and design ship in #29.
+     Hooks the counter needs: data-event="buy_click" links, form[data-event="waitlist"],
+     #start step (class is-done after sign-up), data-waitlist="off" on #start = go-live gate. -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 24px; color: #16181F; background: #FAF8F4; }
+  .btn { display: inline-block; background: #F2A31B; color: #16181F; border: 0; border-radius: 10px; padding: 12px 20px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .step { display: none; border: 2px solid #16181F; border-radius: 12px; padding: 16px; margin-top: 24px; }
+  .step:target, .step.is-done { display: block; }
+  .step .done { display: none; }
+  .step.is-done .done { display: block; }
+  .step.is-done form, .step.is-done [data-waitlist-only] { display: none; }
+  #start[data-waitlist="off"] [data-waitlist-only] { display: none; }
+  input[type=email] { padding: 10px; font: inherit; width: 100%; box-sizing: border-box; margin: 8px 0; }
+  .fine { font-size: .85rem; color: #555; }
+  [data-error] { color: #a40000; }
+</style>
+</head>
+<body>
+  <h1>Product headline goes here</h1>
+  <p>Placeholder subhead with the price: $9/mo.</p>
+  <p><a class="btn" href="#start" data-event="buy_click">Start — $9/mo</a></p>
+  <p class="fine">Cancel any time. Refund on request.</p>
+
+  <section id="start" class="step" data-waitlist="on" aria-label="Not open yet">
+    <a href="#" aria-label="Close">×</a>
+    <p><strong>Not open yet.</strong> We're building it now.</p>
+    <p data-waitlist-only>Leave your email and we'll write to you once, when it opens.</p>
+    <form data-event="waitlist" data-waitlist-only novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">Notify me</button>
+      <p data-error hidden></p>
+      <p class="fine">Placeholder consent line. <a href="privacy.html">Privacy note</a></p>
+    </form>
+    <p class="done">You're on the list. We'll write once, when it opens.</p>
+  </section>
+
+  <footer class="fine"><a href="privacy.html">Privacy note</a></footer>
+  <script src="counter.js" defer></script>
+</body>
+</html>
