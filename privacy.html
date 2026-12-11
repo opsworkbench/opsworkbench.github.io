@@ -3,18 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Privacy note (placeholder)</title>
-<style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 24px; }</style>
+<title>Privacy note — Second Alarm</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Wording: analyst #25, decision-log 2026-12-11 (4). Elements with data-pending must be filled before
+     data-waitlist="off" is removed from #start in index.html (a test enforces this). -->
+<header class="top"><div class="wrap"><a class="brand" href="./"><img src="logo-mark.svg" alt="" width="32" height="32">Second Alarm</a></div></header>
+<main class="wrap doc">
   <h1>Privacy note</h1>
-  <p><strong>PLACEHOLDER (issue #26).</strong> The final text is in design/second-alarm/privacy.html and ships in #29,
-  with {controller name} and {contact email} filled in.</p>
-  <p>Processors to name in the final note: GitHub Pages (hosts this page), ntfy.sh (relays page events and the
-  waitlist email, encrypted in your browser, for up to 12 hours until we collect them).</p>
-  <p>No cookies. The visit counter records only the time, the page, the event and the link tag (?ref=). No IP
-  address, no browser details, nothing stored on your device.</p>
-  <script src="counter.js" defer></script>
+  <h2>Controller</h2>
+  <p data-pending>To be named here before the waitlist opens. Until then this page takes no emails.</p>
+  <h2>What and why</h2>
+  <p>Your email, only to send one email when Second Alarm opens. Basis: your consent (Art. 6(1)(a) GDPR). Giving it is voluntary; without it we just can't notify you.</p>
+  <h2>Who sees it</h2>
+  <p>Only us. Your email is encrypted in your browser, passes through ntfy.sh (a message relay that holds it, still encrypted, for up to about 12 hours), and is stored on our own server. GitHub Pages hosts this page but never receives your email. <span data-pending hidden><!-- transfer basis for ntfy.sh, analyst --></span></p>
+  <h2>How long</h2>
+  <p>Until the one launch email is sent, then deleted unless you sign up as a customer. If we decide not to build it: deleted within 7 days of that decision, without writing to you. In any case, no later than 2027-06-30.</p>
+  <h2>Your rights</h2>
+  <p>Access, rectification, erasure, restriction, portability, and withdrawal of consent at any time (reply "delete" or write to <span data-pending>the contact address named above</span>), plus the right to complain to the Prezes UODO (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>). No automated decisions or profiling.</p>
+  <p class="fine">No cookies. Our visit counter stores no IP address and no browser details.</p>
+</main>
+<footer><div class="wrap"><span>© 2026 Second Alarm</span><span>Not affiliated with Vercel Inc.</span><a href="./">Back to the page</a></div></footer>
+<script src="counter.js" defer></script>
 </body>
 </html>
