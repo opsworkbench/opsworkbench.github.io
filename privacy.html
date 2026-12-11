@@ -3,30 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy note — Second Alarm</title>
+<title>Privacy note and terms — Second Alarm</title>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- Wording: analyst #25, decision-log 2026-12-11 (4). Elements with data-pending must be filled before
-     data-waitlist="off" is removed from #start in index.html (a test enforces this). -->
+<!-- Wording: analyst #35 (docs/marketing/second-alarm-privacy.md), final text. The marked blanks are
+     filled only by tools/site/open-waitlist.sh, which also removes data-waitlist="off" from #start in
+     index.html. Never put the real contact address in the repo before the Owner's OK (R-001, #31). -->
 <header class="top"><div class="wrap"><a class="brand" href="./"><img src="logo-mark.svg" alt="" width="32" height="32">Second Alarm</a></div></header>
 <main class="wrap doc">
   <h1>Privacy note</h1>
   <h2>Controller</h2>
-  <p data-pending>To be named here before the waitlist opens. Until then this page takes no emails.</p>
+  <p><span data-pending="controller">To be named here before sign-up opens</span>, contact: <span data-pending="contact">to be named here before sign-up opens</span>. Second Alarm is the name of this service.</p>
   <h2>What and why</h2>
-  <p>Your email, only to send one email when Second Alarm opens. Basis: your consent (Art. 6(1)(a) GDPR). Giving it is voluntary; without it we just can't notify you.</p>
-  <h2>Who sees it</h2>
-  <p>Only us. Your email is encrypted in your browser, passes through ntfy.sh (a message relay that holds it, still encrypted, for up to about 12 hours), and is stored on our own server. GitHub Pages hosts this page but never receives your email. <span data-pending hidden><!-- transfer basis for ntfy.sh, analyst --></span></p>
+  <p>Your email address, used only to send you one email when Second Alarm opens. Basis: your consent (Art. 6(1)(a) GDPR). Giving it is voluntary. Without it, we just can't notify you.</p>
+  <h2>Who handles it</h2>
+  <ul>
+    <li><strong>Your browser</strong> encrypts your email before it is sent (RSA-OAEP, 3072-bit). Only we hold the key.</li>
+    <li><strong>ntfy.sh</strong> (ntfy LLC, USA) is a message relay. It passes the encrypted email to us and deletes it after about 12 hours. It can't read the email. It also sees your IP address, as every server your browser connects to does. It uses IP addresses for rate limiting and sometimes for debugging logs (<a href="https://docs.ntfy.sh/privacy/" rel="noopener">ntfy.sh privacy policy</a>).</li>
+    <li><strong>Our own server</strong> stores the decrypted email until the deletion dates below.</li>
+    <li><strong>GitHub Pages</strong> (GitHub, Inc., USA) hosts this page. It never receives your email. Like any web host, it logs visitors' IP addresses for security (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages docs</a>).</li>
+  </ul>
+  <h2>Transfers outside the EEA</h2>
+  <ul>
+    <li><strong>GitHub, Inc.</strong> is certified under the EU-U.S. Data Privacy Framework (Art. 45 GDPR). It also uses the European Commission's standard contractual clauses (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>).</li>
+    <li><strong>ntfy LLC</strong> is not certified under the Data Privacy Framework, and we have no standard contractual clauses with it. It only ever receives your email encrypted, and it has no means to decrypt it. It does see your IP address when your browser sends the form. By submitting the form, you explicitly consent to that transfer (Art. 49(1)(a) GDPR), knowing that the USA has no adequacy decision for this company and there are no extra safeguards.</li>
+  </ul>
   <h2>How long</h2>
-  <p>Until the one launch email is sent, then deleted unless you sign up as a customer. If we decide not to build it: deleted within 7 days of that decision, without writing to you. In any case, no later than 2027-06-30.</p>
+  <p>Until the one launch email is sent. After that it is deleted, unless you sign up as a customer. If we decide not to build Second Alarm, it is deleted within 7 days of that decision and we don't write to you. In any case, it is deleted no later than 2027-06-30.</p>
   <h2>Your rights</h2>
-  <p>Access, rectification, erasure, restriction, portability, and withdrawal of consent at any time (reply "delete" or write to <span data-pending>the contact address named above</span>), plus the right to complain to the Prezes UODO (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>). No automated decisions or profiling.</p>
+  <p>You can ask for access, rectification, erasure, restriction or portability. You can withdraw your consent at any time: reply "delete" or write to <span data-pending="contact">the contact address above</span>. Withdrawing doesn't affect what we did before you withdrew. You can complain to the Prezes UODO (<a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>). There are no automated decisions and no profiling.</p>
   <p class="fine">No cookies. Our visit counter stores no IP address and no browser details.</p>
+
+  <h1 id="terms">Terms of the notify-me service</h1>
+  <p><span data-pending="controller">The provider named above</span> (<span data-pending="contact">contact above</span>) provides this service under the name Second Alarm. The service is a single email telling you that Second Alarm is open. It is free. It starts when you submit your email in the form, and it ends when that email is sent or your address is deleted (see "How long" above). To use it, you need a web browser with JavaScript enabled and an email address. You must not submit someone else's address. You can stop the service at any time, at no cost: reply "delete" or write to <span data-pending="contact">the contact address above</span>. Send complaints to <span data-pending="contact">the contact address above</span>. We answer within 14 days. Signing up doesn't oblige you to buy anything.</p>
 </main>
-<footer><div class="wrap"><span>© 2026 Second Alarm</span><span>Not affiliated with Vercel Inc.</span><a href="./">Back to the page</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Second Alarm</span><span>Not affiliated with Vercel Inc.</span><span data-pending="contact-footer" hidden></span><a href="./">Back to the page</a></div></footer>
 <script src="counter.js" defer></script>
 </body>
 </html>
